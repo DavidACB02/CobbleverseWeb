@@ -1,0 +1,19 @@
+{
+  "name": "cobbleweb-server",
+  "version": "1.0.0",
+  "description": "Backend y web de combates CobbleWeb",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node tools/e2e-test.js && node tools/bridge-port-test.js && node tools/collection-test.js && node tools/modes-test.js && node tools/items-test.js && node tools/bets-test.js && node tools/tournament-test.js && node tools/auth-test.js && node tools/claim-test.js",
+    "demo": "node tools/demo-console.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "pokemon-showdown": "0.11.11",
+    "ws": "^8.23.1"
+  },
+  "private": true
+}

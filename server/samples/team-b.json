@@ -1,0 +1,5 @@
+{"player":"Alex","uuid":"00000000-0000-0000-0000-00000000000b","team":[
+ {"name":"","species":"Skeledirge","item":"leftovers","ability":"unaware","moves":["torchsong","shadowball","slackoff","willowisp"],"nature":"Bold","evs":{"hp":252,"def":252,"spd":4},"level":50,"teraType":"Fairy"},
+ {"name":"","species":"Corviknight","item":"rockyhelmet","ability":"pressure","moves":["bravebird","uturn","roost","bodypress"],"nature":"Impish","evs":{"hp":252,"def":164,"spd":92},"level":50,"teraType":"Dragon"},
+ {"name":"","species":"Gardevoir","item":"choicespecs","ability":"trace","moves":["moonblast","psychic","mysticalfire","thunderbolt"],"nature":"Modest","evs":{"spa":252,"spe":252,"hp":4},"level":49,"gender":"F","teraType":"Fairy"}
+]}

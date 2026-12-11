@@ -1,0 +1,17 @@
+{
+	"name": "Cobbleverse Combates",
+	"short_name": "Cobbleverse",
+	"description": "Combates Pokémon en tiempo real con tu equipo del servidor Cobbleverse",
+	"lang": "es",
+	"start_url": "/",
+	"scope": "/",
+	"display": "standalone",
+	"orientation": "portrait",
+	"background_color": "#10141c",
+	"theme_color": "#c92f29",
+	"icons": [
+		{"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+		{"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+		{"src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+	]
+}

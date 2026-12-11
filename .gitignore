@@ -1,0 +1,7 @@
+node_modules/
+data/
+**/build/
+.gradle/
+.kotlin/
+*.env
+!*.env.example

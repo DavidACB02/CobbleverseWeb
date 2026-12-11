@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cobbleverse Combates</title>
+<meta name="theme-color" content="#c92f29">
+<meta name="description" content="Combates Pokémon en tiempo real con tu equipo del servidor Cobbleverse">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cobbleverse">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+	<h1><span class="ball logo"></span> <span class="long">Cobbleverse Combates</span><span class="short">Cobbleverse</span></h1>
+	<button id="claim-btn" class="claim-btn" hidden></button>
+	<div id="who"></div>
+</header>
+
+<main>
+	<!-- Vinculación -->
+	<section id="view-link" hidden>
+		<div class="entry">
+			<div class="entry-box">
+				<h2>Entrar con contraseña</h2>
+				<form id="login-form" autocomplete="on">
+					<input id="login-name" name="username" autocomplete="username" placeholder="Nick de Minecraft" maxlength="32" required>
+					<input id="login-pass" name="password" type="password" autocomplete="current-password" placeholder="Contraseña" maxlength="128" required>
+					<button class="primary" type="submit">Entrar</button>
+					<p id="login-error" class="login-error" hidden></p>
+				</form>
+				<p class="hint">¿Aún no tienes contraseña? Vincula este dispositivo con el código y luego ponla en «Cuenta».</p>
+			</div>
+			<div class="entry-box">
+				<h2>Vincular con código</h2>
+				<p>Pulsa el botón, entra en el servidor y escribe el comando que aparece en el chat del juego.</p>
+				<button id="btn-code">Obtener código</button>
+				<p id="link-code" class="code" hidden></p>
+				<p class="hint">El código caduca en 10 minutos. Esta página se actualizará sola cuando el servidor confirme.</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Lobby -->
+	<section id="view-lobby" hidden>
+		<div class="cols tab-lobby">
+			<div>
+				<h2>Tu equipo de combate</h2>
+				<p class="hint" id="team-updated"></p>
+				<ul id="team" class="team"></ul>
+				<ul id="team-problems" class="problems"></ul>
+			</div>
+			<div>
+				<h2>Crear combate</h2>
+				<div class="creator">
+					<div class="modes" id="modes">
+						<button data-mode="singles" class="on">Individual<small>1 vs 1</small></button>
+						<button data-mode="doubles">Dobles<small>1 vs 1 · 2 en campo</small></button>
+						<button data-mode="multi">Parejas<small>2 vs 2</small></button>
+						<button data-mode="2v1">2 vs 1<small>3 jugadores</small></button>
+					</div>
+					<div id="pickers" class="pickers"></div>
+					<div id="bet-zone">
+						<label class="bet-toggle"><input type="checkbox" id="bet-on"> 💰 Apostar (dinero del juego y/o Pokémon)</label>
+						<div id="bet-editor" hidden></div>
+					</div>
+					<button id="btn-create" class="primary">Enviar desafío</button>
+				</div>
+				<h2>Jugadores conectados</h2>
+				<ul id="lobby" class="lobby"></ul>
+				<h2>Últimos combates</h2>
+				<ul id="history" class="history"></ul>
+			</div>
+		</div>
+		<div id="collection" class="tab-pc" hidden>
+			<h2 class="section-title"><span class="ball sm" style="--top:#3b6fd8;--band:#1d2533"></span> PC de Pokémon</h2>
+			<p class="hint">Monta tu equipo aquí. Se aplica en el juego al entrar, o en unos segundos si ya estás dentro y fuera de combate. Los que saques del equipo van al PC.</p>
+			<div id="pending" class="banner" hidden></div>
+			<div class="pc">
+				<aside class="pc-party">
+					<div class="pc-party-head">Equipo</div>
+					<ul id="draft" class="party-slots"></ul>
+					<div id="leaving" class="leaving" hidden></div>
+					<div class="pc-actions">
+						<button id="btn-apply" class="primary">Guardar en el juego</button>
+						<button id="btn-reset">Deshacer</button>
+					</div>
+				</aside>
+				<section class="pc-box">
+					<div class="box-head">
+						<button id="box-prev" aria-label="Caja anterior">◀</button>
+						<span id="box-name">Caja 1</span>
+						<button id="box-next" aria-label="Caja siguiente">▶</button>
+					</div>
+					<input id="pc-filter" class="box-search" placeholder="Buscar en todas las cajas...">
+					<ul id="pc" class="box-grid"></ul>
+				</section>
+				<aside id="detail" class="pc-detail"></aside>
+			</div>
+			<h3>Sets guardados</h3>
+			<div class="row">
+				<input id="set-name" placeholder="Nombre del set" maxlength="30">
+				<button id="btn-save-set">Guardar equipo como set</button>
+			</div>
+			<ul id="sets" class="sets"></ul>
+		</div>
+		<div id="shop" class="tab-shop">
+			<h2 class="section-title">🎒 Mochila y tienda</h2>
+			<div class="wallet">
+				<span class="money" id="money">—</span>
+				<span id="econ-where" class="hint"></span>
+				<button id="btn-econ-refresh" class="small">Actualizar</button>
+			</div>
+			<div class="claim-box" id="claim-box" hidden>
+				<button id="btn-claim" class="primary"></button>
+				<p class="hint" id="claim-hint"></p>
+			</div>
+			<div class="heal-box">
+				<button id="btn-heal" class="primary">Curar equipo</button>
+				<p class="hint" id="heal-hint">Cura la vida, estados y PP de tu equipo en el juego. Solo se puede cuando NO estás conectado al juego.</p>
+			</div>
+			<h3>Objetos de combate en tu inventario</h3>
+			<p class="hint">Son los de tu inventario del juego. Si usas uno en un combate web, se gasta de verdad.</p>
+			<ul id="bag" class="bag"></ul>
+			<h3>Tienda</h3>
+			<p class="hint">Mismos precios que en las tiendas del juego. Lo que compres va a tu inventario del juego.</p>
+			<ul id="shop-list" class="shop-list"></ul>
+		</div>
+		<div id="tour" class="tab-tour">
+			<h2 class="section-title">🏆 Torneo todos contra todos</h2>
+			<div id="tour-body"></div>
+		</div>
+		<p id="collection-old" class="hint tab-pc" hidden>Cuando el servidor tenga el mod actualizado, aquí verás también tu PC y podrás cambiar tu equipo.</p>
+	</section>
+
+	<!-- Combate -->
+	<section id="view-battle" hidden>
+		<div id="battle-title" class="battle-title"></div>
+		<div class="field">
+			<div class="pad foe-pad"></div><div class="pad mine-pad"></div>
+			<div class="row-mons foe" id="foe"></div>
+			<div class="row-mons mine" id="mine"></div>
+		</div>
+		<div id="timer" class="hint"></div>
+		<div id="controls"></div>
+		<div id="log" class="log"></div>
+		<button id="btn-forfeit" class="danger">Rendirse</button>
+		<button id="btn-back" hidden>Volver al lobby</button>
+	</section>
+
+	<div id="toasts"></div>
+	<div id="dialog-backdrop" hidden><div id="dialog" class="dialog"></div></div>
+	<div id="sheet-backdrop"></div>
+	<nav id="tabbar" hidden>
+		<button data-tab="lobby" class="on"><span class="ico">⚔️</span>Combates</button>
+		<button data-tab="pc"><span class="ico"><span class="ball sm"></span></span>Mi PC<span class="dot" hidden></span></button>
+		<button data-tab="tour"><span class="ico">🏆</span>Torneo<span class="dot" hidden></span></button>
+		<button data-tab="shop"><span class="ico">🎒</span>Tienda</button>
+	</nav>
+</main>
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

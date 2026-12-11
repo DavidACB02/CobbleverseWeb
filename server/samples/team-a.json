@@ -1,0 +1,5 @@
+{"player":"Steve","uuid":"00000000-0000-0000-0000-00000000000a","team":[
+ {"name":"","species":"Meowscarada","item":"choicescarf","ability":"protean","moves":["flowertrick","knockoff","uturn","playrough"],"nature":"Jolly","evs":{"hp":0,"atk":252,"def":0,"spa":0,"spd":4,"spe":252},"ivs":{"hp":31,"atk":31,"def":31,"spa":31,"spd":31,"spe":31},"level":50,"gender":"F","shiny":false,"teraType":"Grass"},
+ {"name":"Rocky","species":"Garchomp","item":"lifeorb","ability":"roughskin","moves":["earthquake","dragonclaw","swordsdance","stoneedge"],"nature":"Adamant","evs":{"hp":4,"atk":252,"def":0,"spa":0,"spd":0,"spe":252},"level":52,"gender":"M","teraType":"Steel"},
+ {"name":"","species":"Pikachu","item":"lightball","ability":"static","moves":["thunderbolt","voltswitch","surf","fakeout"],"nature":"Timid","level":45,"gender":"M","shiny":true,"teraType":"Electric"}
+]}

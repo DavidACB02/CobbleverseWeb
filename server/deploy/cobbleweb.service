@@ -1,0 +1,17 @@
+[Unit]
+Description=CobbleWeb (web de combates Cobbleverse)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cobbleweb
+Group=cobbleweb
+WorkingDirectory=/opt/cobble-web/server
+EnvironmentFile=/opt/cobble-web/server/deploy/cobbleweb.env
+ExecStart=/usr/bin/node src/server.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

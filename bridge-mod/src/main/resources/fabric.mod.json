@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "cobbleweb_bridge",
+  "version": "${version}",
+  "name": "CobbleWeb Bridge",
+  "description": "Envía los equipos de Cobblemon de cada jugador a la web de combates y vincula cuentas.",
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "main": [{ "adapter": "kotlin", "value": "cobbleweb.bridge.CobbleWebBridge" }]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "fabric-api": "*",
+    "fabric-language-kotlin": "*",
+    "minecraft": "~1.21.1",
+    "cobblemon": ">=1.8.0"
+  }
+}
